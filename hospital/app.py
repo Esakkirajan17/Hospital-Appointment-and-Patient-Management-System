@@ -31,7 +31,7 @@ except ImportError as e:
 
 # ========== INITIALIZE APP ==========
 app = Flask(__name__)
-app.config['SECRET_KEY'] = 'hospital-secret-key-2026-msu-project'
+app.config['SECRET_KEY'] = os.environ.get('SECRET_KEY')
 app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///hospital.db'
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 
@@ -44,10 +44,6 @@ app.config['ALLOWED_EXTENSIONS'] = {'png', 'jpg', 'jpeg', 'gif', 'pdf', 'doc', '
 for folder in ['uploads/lab_reports', 'uploads/health_images', 'uploads/reports', 'temp']:
     os.makedirs(folder, exist_ok=True)
 
-# Remove old database for fresh start (comment out after first run)
-if os.path.exists('hospital.db'):
-    os.remove('hospital.db')
-    print("🗑️ Removed old database - creating fresh one")
 
 db = SQLAlchemy(app)
 login_manager = LoginManager(app)

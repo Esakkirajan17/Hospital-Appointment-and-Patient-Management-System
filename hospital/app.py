@@ -1501,7 +1501,7 @@ def export_appointments(format):
         output = io.StringIO()
         df.to_csv(output, index=False)
         response = make_response(output.getvalue())
-        response.headers["Content-Disposition"] = f"attachment; filename=appointments_{datetime.now().strftime("%Y%m%d")}.csv"
+        response.headers["Content-Disposition"] = f"attachment; filename=appointments_{datetime.now().strftime('%Y%m%d')}.csv"
         response.headers["Content-type"] = "text/csv"
         return response
 

@@ -27,4 +27,4 @@ gunicorn
 twilio==8.10.0
 
 # Additional Utilities
-uuid6==2023.12.1
+uuid6==2023.5.2
